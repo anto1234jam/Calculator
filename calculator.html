@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./calculator.css">
+</head>
+
+<body>
+    <div class="calculator">
+        <div class="box">
+            <input type="text" class="value" id="item">
+        </div>
+        <div class="button">
+            <button class="digit" onclick="int('7')">7</button>
+            <button class="digit" onclick="int('8')">8</button>
+            <button class="digit" onclick="int('9')">9</button>
+            <button class="sign" onclick="sym('/')">/</button>
+            <button class="digit" onclick="int('4')">4</button>
+            <button class="digit" onclick="int('5')">5</button>
+            <button class="digit" onclick="int('6')">6</button>
+            <button class="sign" onclick="sym('*')">*</button>
+            <button class="digit" onclick="int('1')">1</button>
+            <button class="digit" onclick="int('2')">2</button>
+            <button class="digit" onclick="int('3')">3</button>
+            <button class="sign" onclick="sym('-')">-</button>
+            <button class="digit" onclick="int('0')">0</button>
+            <button class="digit">.</button>
+            <button class="equal" onclick="calculate('=')">=</button>
+            <button class="sign" onclick="sym('+')">+</button>
+        </div>
+    </div>
+    <section class="partnew">
+        <div class="calculator">
+            <div class="input">
+                <input type="text" id="arithmetic" class="inputbox">
+                <input type="text" id="result" class="inputbox">
+            </div>
+            <div class="button">
+                <button class="digit" onclick="val('7')">7</button>
+                <button class="digit" onclick="val('8')">8</button>
+                <button class="digit" onclick="val('9')">9</button>
+                <button class="sign" onclick="sign('/')">/</button>
+                <button class="digit" onclick="val('4')">4</button>
+                <button class="digit" onclick="val('5')">5</button>
+                <button class="digit" onclick="val('6')">6</button>
+                <button class="sign" onclick="sign('*')">*</button>
+                <button class="digit" onclick="val('1')">1</button>
+                <button class="digit" onclick="val('2')">2</button>
+                <button class="digit" onclick="val('3')">3</button>
+                <button class="sign" onclick="sign('-')">-</button>
+                <button class="digit" onclick="val('0')">0</button>
+                <button class="digit">.</button>
+                <button class="equal" onclick="cal('=')">=</button>
+                <button class="sign" onclick="sign('+')">+</button>
+            </div>
+        </div>
+    </section>
+    <section class="partnew">
+        <div class="calculatornew">
+            <div class="input">
+                <input type="number" id="num1" class="inputbox">
+                <input type="text" id="operator" class="inputbox">
+                <input type="text" id="display" class="inputbox">
+            </div>
+            <div class="button">
+                <button class="digit" onclick="fun('7')">7</button>
+                <button class="digit" onclick="fun('8')">8</button>
+                <button class="digit" onclick="fun('9')">9</button>
+                <button class="sign" onclick="symbol('/')">/</button>
+                <button class="digit" onclick="fun('4')">4</button>
+                <button class="digit" onclick="fun('5')">5</button>
+                <button class="digit" onclick="fun('6')">6</button>
+                <button class="sign" onclick="symbol('*')">*</button>
+                <button class="digit" onclick="fun('1')">1</button>
+                <button class="digit" onclick="fun('2')">2</button>
+                <button class="digit" onclick="fun('3')">3</button>
+                <button class="sign" onclick="symbol('-')">-</button>
+                <button class="digit" onclick="fun('0')">0</button>
+                <button class="digit">.</button>
+                <button class="equal" onclick="cals('=')">=</button>
+                <button class="sign" onclick="symbol('+')">+</button>
+            </div>
+        </div>
+    </section>
+    <section class="partnew">
+        <div class="calculatornew">
+            <div class="input">
+                <input type="number" id="number1" class="inputbox">
+                <input type="text" id="sign1" class="inputbox">
+                <input type="number" id="number2" class="inputbox">
+                <input type="text" id="finalresult" class="inputbox">
+            </div>
+            <div class="button">
+                <button class="digit" onclick="fno('7')">7</button>
+                <button class="digit" onclick="fno('8')">8</button>
+                <button class="digit" onclick="fno('9')">9</button>
+                <button class="sign" onclick="sno('/')">/</button>
+                <button class="digit" onclick="fno('4')">4</button>
+                <button class="digit" onclick="fno('5')">5</button>
+                <button class="digit" onclick="fno('6')">6</button>
+                <button class="sign" onclick="sno('*')">*</button>
+                <button class="digit" onclick="fno('1')">1</button>
+                <button class="digit" onclick="fno('2')">2</button>
+                <button class="digit" onclick="fno('3')">3</button>
+                <button class="sign" onclick="sno('-')">-</button>
+                <button class="digit" onclick="fno('0')">0</button>
+                <button class="digit">.</button>
+                <button class="equal" onclick="perform('=')">=</button>
+                <button class="sign" onclick="sno('+')">+</button>
+            </div>
+        </div>
+    </section>
+    <script>
+        let item = document.getElementById('item');
+        currentInput = '';
+        currentOperation = '';
+        previousInput = '';
+        function int(number) {
+            currentInput += number;
+            item.value = previousInput + currentOperation + currentInput;
+        }
+        function sym(operator) {
+            if (currentInput == '') return;
+            currentOperation = operator;
+            previousInput = currentInput;
+            currentInput = '';
+            item.value = previousInput + currentOperation;
+        }
+        function calculate() {
+            const n1 = parseFloat(previousInput);
+            const n2 = parseFloat(currentInput);
+
+            switch (currentOperation) {
+                case '+':
+                    result = n1 + n2;
+                    break;
+                case '-':
+                    result = n1 - n2;
+                    break;
+                case '*':
+                    result = n1 * n2;
+                    break;
+                case '/':
+                    result = n1 / n2;
+                    break;
+                default:
+                    result = 'Error';
+            }
+            item.value = result;
+        }
+    </script>
+    <script>
+        let arithmetic = document.getElementById('arithmetic');
+        current = '';
+        operation = '';
+        previous = '';
+        function val(number) {
+            current += number;
+            arithmetic.value = previous + operation + current;
+        }
+        function sign(operator) {
+            if (current == '') return;
+            operation = operator;
+            previous = current;
+            current = '';
+            arithmetic.value = previous + operation;
+        }
+
+        function cal() {
+            let display = document.getElementById('result');
+            const n1 = parseFloat(previous);
+            const n2 = parseFloat(current);
+
+            switch (operation) {
+                case '+':
+                    result = n1 + n2;
+                    break;
+                case '-':
+                    result = n1 - n2;
+                    break;
+                case '*':
+                    result = n1 * n2;
+                    break;
+                case '/':
+                    result = n1 / n2;
+                    break;
+                default:
+                    result = 'Error';
+            }
+
+            display.value = result;
+        }       
+    </script>
+    <script>
+        oper = document.getElementById('operator');
+        box = document.getElementById('num1');
+        Input = '';
+        Operation = '';
+        second = '';
+        function fun(number) {
+            Input += number;
+            box.value = Input;
+
+        }
+
+        function symbol(operator) {
+
+            Operation = operator;
+            oper.value = operator;
+            if (Input === '') return;
+            second = Input;
+            Input = '';
+        }
+
+        function cals() {
+
+            show = document.getElementById('display');
+            const n1 = parseFloat(second);
+            const n2 = parseFloat(Input);
+
+            if (oper.value == '+') {
+                result = n1 + n2;
+                console.log(result);
+            }
+            else if (oper.value == '-') {
+                result = n1 - n2;
+                console.log(result);
+            }
+            else if (oper.value == '*') {
+                result = n1 * n2;
+                console.log(result);
+            }
+            else if (oper.value == '/') {
+                result = n1 / n2;
+                console.log(result);
+            }
+            else {
+                console.log('error');
+            }
+            show.value = result;
+        }
+    </script>
+    <script>
+        let sign1=document.getElementById('sign1');       
+        one='';
+        two='';
+        three='';
+         function fno(number){
+            if(sign1.value!==''){
+              three +=number;
+              number2.value=three;
+            }
+            else{
+                one +=number;
+                number1.value=one;
+            }
+        }
+        function sno(operator){
+            two=operator;
+            sign1.value=two;
+        }  
+        function perform(){
+            let number1=parseFloat(document.getElementById('number1').value);
+             let number2=parseFloat(document.getElementById('number2').value);
+             let finalresult=document.getElementById('finalresult');
+             if(sign1.value=='+'){
+                result=number1+number2;
+                console.log(result);
+             }
+             else if(sign1.value=='-'){
+                result=number1-number2;
+                console.log(result);
+             }
+            else if(sign1.value=='*'){
+                result=number1*number2;
+                console.log(result);
+            }
+             else if(sign1.value='/'){
+                result=number1/number2;
+                console.log(result);
+             }
+             else{
+                console.log(error);
+             }
+            finalresult.value=result;
+        }
+    </script>
+</body>
+
+</html>
